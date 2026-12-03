@@ -1,48 +1,68 @@
-import CircuitLines from './CircuitLines.jsx'
 import { Link } from 'react-router-dom'
+import BeamCanvas from './BeamCanvas.jsx'
+
+const services = [
+  { name: 'api-gateway', state: 'Live', meta: 'fra1 · 3 instances', on: true },
+  { name: 'billing-worker', state: 'Scaling', meta: 'iad1 · 2 → 5 instances', scale: true },
+  { name: 'postgres-main', state: 'Live', meta: 'private network' },
+]
+
+const log = [
+  ['14:02:08', 'Cloning github.com/acme/api @ main'],
+  ['14:02:10', 'Detected Node 20 · installing dependencies'],
+  ['14:02:15', 'Build complete in 4.1s'],
+  ['14:02:17', 'Health check passed on 3/3 instances', 'ok'],
+  ['14:02:18', 'Promoted to production · zero downtime', 'ok'],
+  ['14:02:22', 'https://api.spilight.app is live', 'hl'],
+]
 
 export default function Hero() {
   return (
-    <section className="hero container">
-      <div className="hero-inner">
-        <div>
-          <span className="eyebrow">
-            <span className="dot-live" />
-            Now live in 12 regions
-          </span>
-          <h1>
-            Deploy without limits.
-            <br />
-            <span className="accent">Ship in seconds, not sprints.</span>
-          </h1>
-          <p className="lead">
-            Spilight is the infrastructure platform for teams who’d rather build product
-            than manage servers. Push your code, we handle the rest — builds, scaling,
-            networking, and observability.
-          </p>
-          <div className="hero-ctas">
-            <Link to="/signup" className="btn btn-primary btn-lg">Start deploying — free</Link>
-            <a href="#docs" className="btn btn-ghost btn-lg">Read the docs</a>
-          </div>
-          <p className="hero-note">No credit card required · Free hobby tier forever</p>
+    <section className="lp-hero">
+      <BeamCanvas />
+      <div className="lp-wrap">
+        <h1>
+          Deploy without limits.
+          <span>Ship in seconds, not sprints.</span>
+        </h1>
+        <p className="sub">
+          Spilight is the infrastructure platform for teams who’d rather build product than
+          manage servers. Push your code and we handle builds, scaling, networking, and
+          observability.
+        </p>
+        <div className="lp-cta">
+          <Link to="/signup" className="lp-btn hot">Start deploying free</Link>
+          <a href="#how" className="lp-btn">See how it works</a>
+        </div>
+        <div className="lp-cmd">
+          <i className="lp-live" />
+          <span>git push spilight main</span>
+          <b>live in 14s</b>
         </div>
 
-        <div className="hero-visual">
-          <CircuitLines className="hero-circuit" />
-          <div className="terminal">
-            <div className="terminal-bar">
-              <span className="dot red" />
-              <span className="dot yellow" />
-              <span className="dot green" />
-              <span className="terminal-title">spilight — deploy</span>
+        <div className="lp-stage">
+          <div className="lp-window" role="img" aria-label="Spilight dashboard showing services and a live deployment log">
+            <div className="lp-bar">
+              <i /><i /><i />
+              <span>acme / production / deployments</span>
             </div>
-            <div className="terminal-body">
-              <p><span className="prompt">$</span>spilight up</p>
-              <p className="muted">Building your app...</p>
-              <p className="muted">Uploading artifacts...</p>
-              <p><span className="accent">✓</span>Deployed to production in 12.4s</p>
-              <p><span className="accent">⚡</span>Cold start 42ms · 3 regions synced</p>
-              <p className="link">https://api.spilight.app<span className="cursor" /></p>
+            <div className="lp-win-body">
+              <div className="lp-svc">
+                {services.map((s) => (
+                  <div className={`lp-svc-row ${s.on ? 'on' : ''}`} key={s.name}>
+                    <strong>{s.name}</strong>
+                    <em><i className={`lp-dot ${s.scale ? 'scale' : ''}`} />{s.state}</em>
+                    <small>{s.meta}</small>
+                  </div>
+                ))}
+              </div>
+              <div className="lp-log">
+                {log.map(([time, text, tone], i) => (
+                  <p key={time} style={{ '--i': i }} className={tone}>
+                    <span className="t">{time}</span>{text}
+                  </p>
+                ))}
+              </div>
             </div>
           </div>
         </div>

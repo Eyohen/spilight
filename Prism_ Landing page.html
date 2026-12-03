@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prism: Deploy without limits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060608;--ink:#f3efe9;--mute:#8d8a86;--line:#1c1b1d;--hot:#5F7C9B;--glow:#a9c2dc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.02;margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:5}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.links{display:flex;gap:30px;color:var(--mute);font-size:15px}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:999px;font-weight:500;font-size:15px;border:1px solid #2a2927;transition:background .2s,border-color .2s}
+.btn:hover{border-color:#55524e}
+.btn.hot{background:var(--hot);border-color:var(--hot);color:#fff}
+.btn.hot:hover{background:#6f8fb0}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:120px 0 80px}
+#fx{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 46%,rgba(6,6,8,.82),transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(46px,8.4vw,108px)}
+.hero h1 span{display:block;color:#b9b4ad}
+.hero p{max-width:560px;margin:28px auto 36px;color:var(--mute);font-size:19px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cmd{margin:44px auto 0;display:inline-flex;gap:14px;align-items:center;padding:12px 18px;border:1px solid var(--line);border-radius:12px;background:rgba(10,10,12,.7);font:14px ui-monospace,Menlo,monospace;color:var(--mute)}
+.cmd b{color:var(--glow);font-weight:400}
+.cmd i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+section{padding:120px 0}
+.lead{max-width:640px;margin-bottom:72px}
+.lead h2{font-size:clamp(34px,5vw,56px)}
+.lead p{color:var(--mute);margin:20px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
+.grid div{padding:44px 40px 48px 0;border-bottom:1px solid var(--line)}
+.grid div:nth-child(even){padding-left:40px;border-left:1px solid var(--line)}
+.grid h3{font-size:26px;letter-spacing:-.02em;margin-bottom:12px}
+.grid p{margin:0;color:var(--mute);max-width:420px}
+.flow{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.flow div{padding:40px 32px 0 0}
+.flow div+div{padding-left:32px;border-left:1px solid var(--line)}
+.flow h3{font-size:22px;margin-bottom:10px}
+.flow p{margin:0;color:var(--mute);font-size:16px}
+.regions{display:flex;flex-wrap:wrap;gap:10px;margin-top:56px}
+.regions span{padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--mute);font-size:14px}
+.regions span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--hot);margin-right:10px;vertical-align:middle}
+.final{text-align:center;position:relative;overflow:hidden;border-top:1px solid var(--line)}
+.final::before{content:"";position:absolute;top:-60%;right:-10%;width:70%;height:200%;background:linear-gradient(115deg,transparent 40%,rgba(95,124,155,.28) 50%,transparent 60%);transform:rotate(8deg)}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(38px,6vw,72px);margin-bottom:32px}
+footer{padding:36px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.links{display:none}.grid,.flow{grid-template-columns:1fr}.grid div,.grid div:nth-child(even){padding:32px 0;border-left:0}.flow div,.flow div+div{padding:28px 0;border-left:0;border-bottom:1px solid var(--line)}section{padding:80px 0}.hero p{font-size:17px}}
+
+.lt{--bg:#f8fafc;--ink:#0e141b;--mute:#5b6672;--line:#e1e7ee;background:var(--bg);color:var(--ink)}
+.lt .btn{border-color:#cfd7e0}.lt .btn:hover{border-color:#8795a4}.lt .btn.hot{border-color:var(--hot)}
+.dk{background:#0b0c0f}
+.gridbg{position:relative;background:var(--bg) radial-gradient(60% 70% at 50% 0,rgba(95,124,155,.16),transparent 70%)}
+.gridbg::before{content:"";position:absolute;inset:0;background:linear-gradient(#5F7C9B14 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#5F7C9B14 1px,transparent 1px) 0 0/40px 40px;pointer-events:none}
+.gridbg .wrap{position:relative}
+.center{text-align:center;margin:0 auto 64px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#ffffffb8;border:1px solid var(--line);border-radius:14px;padding:26px}
+.card svg{width:36px;height:36px;padding:9px;background:#0e141b;border-radius:9px;stroke:#a9c2dc;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:56px}
+.card h3{font-size:18px;letter-spacing:-.01em;margin-bottom:8px}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+.stats{padding:84px 0;background:#0b0c0f linear-gradient(#5F7C9B1c 1px,transparent 1px) 0 0/40px 40px}
+.stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:24px}
+.stats b{display:block;font:700 clamp(34px,5vw,52px) ui-monospace,Menlo,monospace;color:#a9c2dc;text-shadow:0 0 24px #5F7C9B}
+.stats span{color:#8d98a4;font-size:15px}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{border:1px solid var(--line);background:#fff;border-radius:16px;padding:34px 30px;display:flex;flex-direction:column}
+.plan.pro{background:#0e141b;color:#f1f5f9;border-color:#0e141b;box-shadow:0 20px 60px -20px #5F7C9B99}
+.plan h3{font-size:22px}
+.plan .amt{font:700 46px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:18px 0 4px}
+.plan .amt small{font:400 15px "Inter Tight",sans-serif;color:var(--mute);letter-spacing:0}
+.plan.pro .amt small,.plan.pro li{color:#a7b3c0}
+.plan p{margin:0 0 22px;color:var(--mute);font-size:15px}
+.plan.pro p{color:#a7b3c0}
+.plan ul{list-style:none;margin:0 0 30px;padding:0;flex:1}
+.plan li{padding:9px 0;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.plan.pro li{border-color:#243040}
+.plan li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--hot);margin-right:12px;vertical-align:middle}
+.plan .btn{justify-content:center}
+.plan.pro .btn.hot{background:#fff;color:#0e141b;border-color:#fff}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.cards,.price,.stats .wrap{grid-template-columns:1fr}.card svg{margin-bottom:28px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#top" aria-label="Prism home"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 2 24 22H2L13 2Z" stroke="#f3efe9" stroke-width="2" stroke-linejoin="round"/><path d="M13 2v20M13 12l11 10" stroke="#5F7C9B" stroke-width="2" stroke-linejoin="round"/></svg>Prism</a>
+<div class="links"><a href="#platform">Platform</a><a href="#how">How it works</a><a href="#regions">Regions</a><a href="#pricing">Pricing</a></div>
+<a class="btn" href="#start">Sign in</a>
+</div></nav>
+
+<header class="hero" id="top">
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="wrap">
+<h1>Deploy without limits.<span>Ship in seconds, not sprints.</span></h1>
+<p>Prism is the infrastructure platform for teams who’d rather build product than manage servers. Push your code, we handle the rest: builds, scaling, networking, and observability.</p>
+<div class="cta"><a class="btn hot" href="#start">Start deploying</a><a class="btn" href="#how">See how it works</a></div>
+<div class="cmd"><i></i><span>git push prism main</span><b>live in 14s</b></div>
+</div>
+</header>
+
+<section class="gridbg lt" id="platform"><div class="wrap">
+<div class="lead center"><h2>Everything you need to ship, nothing you have to manage</h2><p style="margin-inline:auto">Prism handles the infrastructure layer so your team can stay focused on product.</p></div>
+<div class="cards">
+<div class="card"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg><h3>Instant deploys</h3><p>Push to git and go live in seconds, with zero-downtime builds on every commit.</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><h3>Global edge network</h3><p>Your services run close to your users, on infrastructure that scales itself.</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="8.5" r="1"/></svg><h3>Usage-based pricing</h3><p>Pay only for what you use. Transparent bills, no surprise overages.</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>Built-in observability</h3><p>Logs, metrics, and alerts out of the box, so you always know what is happening.</p></div>
+</div></div></section>
+<div class="stats"><div class="wrap">
+<div><b>99.99%</b><span>Uptime SLA on Pro and Custom plans</span></div>
+<div><b>&lt;50ms</b><span>Average global cold start</span></div>
+<div><b>150+</b><span>Countries served on our edge network</span></div>
+</div></div>
+
+<section class="lt" id="how"><div class="wrap">
+<div class="lead"><h2>From push to production.</h2></div>
+<div class="flow">
+<div><h3>Push</h3><p>Connect a repo or run one command. Every branch gets its own preview.</p></div>
+<div><h3>Build</h3><p>Isolated, cached builds produce a lean image with no config files needed.</p></div>
+<div><h3>Spread</h3><p>Prism fans your release out across regions and shifts traffic with zero downtime.</p></div>
+</div>
+</div></section>
+
+<section class="dk" id="regions"><div class="wrap">
+<div class="lead" style="margin-bottom:0"><h2>Close to everyone you serve.</h2><p>Deploy to any region with one setting.</p></div>
+<div class="regions"><span>Lagos</span><span>Frankfurt</span><span>São Paulo</span><span>Virginia</span><span>Mumbai</span><span>Singapore</span><span>Sydney</span></div>
+</div></section>
+
+<section class="gridbg lt" id="pricing"><div class="wrap">
+<div class="lead center"><h2>Simple pricing that grows with you</h2><p style="margin-inline:auto">Start free. Pay for what you run, and nothing more.</p></div>
+<div class="price">
+<div class="plan"><h3>Hobby</h3><div class="amt">$0<small> /month</small></div><p>For side projects and experiments.</p><ul><li>1 project, 2 regions</li><li>Preview deploys</li><li>Community support</li></ul><a class="btn" href="#start">Start free</a></div>
+<div class="plan pro"><h3>Pro</h3><div class="amt">$20<small> /seat/month + usage</small></div><p>For teams shipping to production.</p><ul><li>Unlimited projects</li><li>All regions, autoscaling</li><li>Logs, metrics and alerts</li><li>99.99% uptime SLA</li></ul><a class="btn hot" href="#start">Start deploying</a></div>
+<div class="plan"><h3>Custom</h3><div class="amt">Let’s talk</div><p>For scale, security and compliance.</p><ul><li>Volume pricing</li><li>SSO and audit logs</li><li>Dedicated support</li></ul><a class="btn" href="#start">Contact sales</a></div>
+</div></div></section>
+
+<section class="final" id="start"><div class="wrap">
+<h2>Your next deploy is seconds away.</h2>
+<div class="cta"><a class="btn hot" href="#start">Start deploying</a><a class="btn" href="#pricing">View pricing</a></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Prism</span><span>Docs · Status · Privacy · Terms</span></div></footer>
+
+<script>
+(function(){
+var c=document.getElementById('fx'),x=c.getContext('2d'),W,H,D,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// region nodes as fractions of the hero; beams enter from the top-right and deliver to each
+var N=[[.12,.78],[.26,.9],[.42,.84],[.58,.92],[.74,.82],[.88,.7],[.06,.4],[.94,.38],[.2,.2],[.8,.12]];
+var B=[];
+function size(){D=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}
+function pt(b,t){var o=b.o,e=b.e,m=b.m,u=1-t;return[u*u*o[0]+2*u*t*m[0]+t*t*e[0],u*u*o[1]+2*u*t*m[1]+t*t*e[1]]}
+function spawn(i){var n=N[i%N.length],o=[W*(1.02+Math.random()*.06),-H*.04+Math.random()*H*.12],e=[n[0]*W,n[1]*H];
+ return{o:o,e:e,m:[(o[0]+e[0])/2+(Math.random()-.5)*W*.2,(o[1]+e[1])/2-H*.1+Math.random()*H*.2],t:-Math.random()*.8,s:.0035+Math.random()*.004,k:i,pulse:0}}
+function init(){B=[];for(var i=0;i<14;i++)B.push(spawn(i))}
+function frame(){
+ x.clearRect(0,0,W,H);
+ // ambient corner glow, like the reference
+ var g=x.createRadialGradient(W,0,0,W,0,W*.55);g.addColorStop(0,'rgba(95,124,155,.38)');g.addColorStop(1,'rgba(95,124,155,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ // faint node field
+ N.forEach(function(n){x.beginPath();x.arc(n[0]*W,n[1]*H,2.2,0,6.283);x.fillStyle='rgba(169,194,220,.4)';x.fillRect;x.fill()});
+ x.lineCap='round';
+ B.forEach(function(b,i){
+  if(!still)b.t+=b.s;
+  if(b.t>1){b.pulse=1;b.px=b.e;b.t=-.2-Math.random()*.6;b.e0=b.e;var nb=spawn(i+Math.floor(Math.random()*N.length));b.o=nb.o;b.m=nb.m;b.e=nb.e;b.s=nb.s}
+  if(b.t>0){var L=18;for(var k=0;k<L;k++){var t1=b.t-(L-k)*.012,t2=t1+.012;if(t1<0)continue;var p=pt(b,t1),q=pt(b,Math.min(t2,1)),a=k/L;
+   x.strokeStyle='rgba('+(95+a*100|0)+','+(124+a*90|0)+','+(155+a*70|0)+','+(a*a*.9)+')';x.lineWidth=.6+a*1.8;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}
+   var h=pt(b,Math.min(b.t,1));x.beginPath();x.arc(h[0],h[1],2.4,0,6.283);x.fillStyle='#e9f2fb';x.shadowColor='#5F7C9B';x.shadowBlur=14;x.fill();x.shadowBlur=0}
+  if(b.pulse>0&&b.e0){x.beginPath();x.arc(b.e0[0],b.e0[1],4+(1-b.pulse)*22,0,6.283);x.strokeStyle='rgba(140,170,200,'+b.pulse*.6+')';x.lineWidth=1.2;x.stroke();b.pulse-=still?1:.018}
+ });
+ if(!still)requestAnimationFrame(frame)}
+size();init();
+if(still){B.forEach(function(b){b.t=.6});frame()}else frame();
+addEventListener('resize',function(){size();init();if(still)B.forEach(function(b){b.t=.6}),frame()});
+})();
+</script>
+</body>
+</html>
