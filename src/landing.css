@@ -33,7 +33,7 @@
   --lp-live: #3ddc84;
   --lp-mist: #000000; /* black: secondary */
   --lp-display: 'Bricolage Grotesque', system-ui, sans-serif;
-  --lp-body: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --lp-body: 'Nunito', 'Inter', system-ui, sans-serif;
   --lp-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
   background: var(--lp-bg);
   color: var(--lp-ink);
