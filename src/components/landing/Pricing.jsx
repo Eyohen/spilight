@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 const plans = [
   {
     tier: 'Hobby',
-    price: '$12',
+    price: '$12.99',
     cycle: '/mo',
     desc: 'For personal projects and weekend builds.',
     cta: 'Start free trial',
@@ -17,7 +17,7 @@ const plans = [
   },
   {
     tier: 'Essential',
-    price: '$24',
+    price: '$24.99',
     cycle: '/mo',
     desc: 'For small teams shipping to production.',
     cta: 'Get started',

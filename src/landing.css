@@ -189,7 +189,7 @@
 .lp-plan h3 { font-size: 20px; }
 .lp-plan .d { color: var(--lp-mute); font-size: 14.5px; margin: 6px 0 20px; min-height: 44px; }
 .lp-plan.feat .d, .lp-plan.feat li { color: #a7b3c0; }
-.lp-amt { font: 700 42px var(--lp-display); letter-spacing: -.03em; margin-bottom: 20px; }
+.lp-amt { font: 400 46px 'Bangers', var(--lp-display); letter-spacing: .03em; margin-bottom: 20px; }
 .lp-amt small { font: 400 15px var(--lp-body); color: var(--lp-mute); letter-spacing: 0; margin-left: 4px; }
 .lp-plan ul { list-style: none; margin: 26px 0 0; padding: 0; flex: 1; }
 .lp-plan li { padding: 9px 0; border-top: 1px solid var(--lp-line); font-size: 14.5px; color: var(--lp-mute); }
