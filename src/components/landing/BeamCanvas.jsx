@@ -32,10 +32,6 @@ export default function BeamCanvas() {
 
     const frame = () => {
       x.clearRect(0, 0, W, H)
-      const g = x.createRadialGradient(W, 0, 0, W, 0, W * .55)
-      g.addColorStop(0, 'rgba(95,124,155,.38)'); g.addColorStop(1, 'rgba(95,124,155,0)')
-      x.fillStyle = g; x.fillRect(0, 0, W, H)
-      NODES.forEach((n) => { x.beginPath(); x.arc(n[0] * W, n[1] * H, 2.2, 0, 6.283); x.fillStyle = 'rgba(169,194,220,.4)'; x.fill() })
       x.lineCap = 'round'
       beams.forEach((b, i) => {
         if (!still) b.t += b.s
@@ -56,11 +52,11 @@ export default function BeamCanvas() {
           }
           const h = pt(b, Math.min(b.t, 1))
           x.beginPath(); x.arc(h[0], h[1], 2.4, 0, 6.283)
-          x.fillStyle = '#e9f2fb'; x.shadowColor = '#5F7C9B'; x.shadowBlur = 14; x.fill(); x.shadowBlur = 0
+          x.fillStyle = '#3f6a96'; x.shadowColor = '#5F7C9B'; x.shadowBlur = 14; x.fill(); x.shadowBlur = 0
         }
         if (b.pulse > 0 && b.e0) {
           x.beginPath(); x.arc(b.e0[0], b.e0[1], 4 + (1 - b.pulse) * 22, 0, 6.283)
-          x.strokeStyle = `rgba(140,170,200,${b.pulse * .6})`; x.lineWidth = 1.2; x.stroke()
+          x.strokeStyle = `rgba(63,106,150,${b.pulse * .6})`; x.lineWidth = 1.2; x.stroke()
           b.pulse -= still ? 1 : .018
         }
       })

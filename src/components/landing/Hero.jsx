@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import BeamCanvas from './BeamCanvas.jsx'
 
 const services = [
   { name: 'api-gateway', state: 'Live', meta: 'fra1 · 3 instances', on: true },
@@ -19,7 +18,6 @@ const log = [
 export default function Hero() {
   return (
     <section className="lp-hero">
-      <BeamCanvas />
       <div className="lp-wrap">
         <h1>
           Deploy without limits.

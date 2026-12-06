@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 const plans = [
   {
     tier: 'Hobby',
-    price: '$5',
+    price: '$12',
     cycle: '/mo',
     desc: 'For personal projects and weekend builds.',
     cta: 'Start free trial',
@@ -17,7 +17,7 @@ const plans = [
   },
   {
     tier: 'Essential',
-    price: '$20',
+    price: '$24',
     cycle: '/mo',
     desc: 'For small teams shipping to production.',
     cta: 'Get started',
@@ -30,21 +30,6 @@ const plans = [
       'Email support',
       'Custom domains',
       'Preview environments',
-    ],
-  },
-  {
-    tier: 'Pro',
-    price: '$45',
-    cycle: '/mo',
-    desc: 'For production workloads at scale.',
-    cta: 'Get started',
-    features: [
-      'Unlimited projects',
-      '8 GB RAM · 4 vCPU',
-      '5 TB bandwidth',
-      'Priority support',
-      'Team roles & permissions',
-      'Advanced observability',
     ],
   },
   {
