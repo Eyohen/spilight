@@ -189,6 +189,12 @@
 .lp-plan h3 { font-size: 20px; }
 .lp-plan .d { color: var(--lp-mute); font-size: 14.5px; margin: 6px 0 20px; min-height: 44px; }
 .lp-plan.feat .d, .lp-plan.feat li { color: #a7b3c0; }
+.lp-billing { display: flex; width: fit-content; margin: -24px auto 40px; padding: 4px; border: 1px solid var(--lp-line-strong); border-radius: 999px; background: #fff; }
+.lp-billing button { border: 0; background: transparent; color: var(--lp-mute); font: 500 14px var(--lp-body); padding: 8px 18px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
+.lp-billing button.on { background: #000; color: #fff; }
+.lp-billing button span { font-size: 12px; margin-left: 6px; opacity: .8; }
+.lp-note { font-size: 13px; color: var(--lp-mute); margin: -12px 0 18px; min-height: 20px; }
+.lp-plan.feat .lp-note { color: #a7b3c0; }
 .lp-amt { font: 400 46px 'Bangers', var(--lp-display); letter-spacing: .03em; margin-bottom: 20px; }
 .lp-amt small { font: 400 15px var(--lp-body); color: var(--lp-mute); letter-spacing: 0; margin-left: 4px; }
 .lp-plan ul { list-style: none; margin: 26px 0 0; padding: 0; flex: 1; }

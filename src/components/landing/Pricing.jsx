@@ -1,9 +1,14 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+
+const ANNUAL_DISCOUNT = 0.1 // 10% off when paying for a full year
+const money = (n) => `$${n.toFixed(2)}`
 
 const plans = [
   {
     tier: 'Hobby',
     price: '$12.99',
+    monthly: 12.99,
     cycle: '/mo',
     desc: 'For personal projects and weekend builds.',
     cta: 'Start free trial',
@@ -18,6 +23,7 @@ const plans = [
   {
     tier: 'Essential',
     price: '$24.99',
+    monthly: 24.99,
     cycle: '/mo',
     desc: 'For small teams shipping to production.',
     cta: 'Get started',
@@ -49,12 +55,23 @@ const plans = [
 ]
 
 export default function Pricing() {
+  const [yearly, setYearly] = useState(false)
+
   return (
     <section className="lp-section lp-light" id="pricing">
       <div className="lp-wrap">
         <div className="lp-lead lp-center" style={{ textAlign: 'center' }}>
           <h2>Simple, usage-friendly pricing</h2>
           <p>Start free and upgrade when you need more headroom. Cancel anytime.</p>
+        </div>
+
+        <div className="lp-billing" role="group" aria-label="Billing period">
+          <button type="button" className={!yearly ? 'on' : ''} aria-pressed={!yearly} onClick={() => setYearly(false)}>
+            Monthly
+          </button>
+          <button type="button" className={yearly ? 'on' : ''} aria-pressed={yearly} onClick={() => setYearly(true)}>
+            Yearly <span>Save 10%</span>
+          </button>
         </div>
 
         <div className="lp-price">
@@ -64,9 +81,14 @@ export default function Pricing() {
               <h3>{p.tier}</h3>
               <p className="d">{p.desc}</p>
               <div className="lp-amt">
-                {p.price}
-                {p.cycle && <small>{p.cycle}</small>}
+                {p.monthly && yearly ? money(p.monthly * 12 * (1 - ANNUAL_DISCOUNT)) : p.price}
+                {p.cycle && <small>{yearly ? '/yr' : p.cycle}</small>}
               </div>
+              {p.monthly && (
+                <p className="lp-note">
+                  {yearly ? `${money(p.monthly * (1 - ANNUAL_DISCOUNT))}/mo, billed yearly` : 'Billed monthly'}
+                </p>
+              )}
               <Link to="/signup" className={`lp-btn block ${p.featured ? 'hot' : ''}`}>
                 {p.cta}
               </Link>
