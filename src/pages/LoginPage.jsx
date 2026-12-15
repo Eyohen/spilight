@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import LogoMark from '../components/landing/LogoMark';
+import SocialAuthButtons, { OrDivider } from '../components/SocialAuthButtons';
 
 const accountOptions = [
   { id: 'personal', label: 'Personal' },
@@ -82,6 +83,9 @@ const LoginPage = () => {
             );
           })}
         </div>
+
+        <SocialAuthButtons accountType={accountType} mode="signin" />
+        <OrDivider>or sign in with email</OrDivider>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>

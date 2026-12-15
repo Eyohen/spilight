@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import LogoMark from '../components/landing/LogoMark';
+import SocialAuthButtons, { OrDivider } from '../components/SocialAuthButtons';
 
 const accountOptions = [
   { id: 'personal', label: 'Personal' },
@@ -102,6 +103,9 @@ const SignUpPage = () => {
             );
           })}
         </div>
+
+        <SocialAuthButtons accountType={accountType} mode="signup" />
+        <OrDivider>or sign up with email</OrDivider>
 
         <form onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2">
           <div>

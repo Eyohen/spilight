@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
   api,
   API_BASE_URL,
@@ -72,6 +72,18 @@ export const AuthProvider = ({ children }) => {
       throw new Error(getErrorMessage(error, 'Unable to sign in'));
     }
   };
+
+  // Finishes a Google/GitHub sign-in: the server already set the refresh cookie before redirecting here.
+  const completeOAuthLogin = useCallback(async () => {
+    try {
+      const refresh = await api.post('/auth/refresh-token');
+      setStoredAccessToken(refresh.data.data.accessToken);
+      return await loadCurrentUser();
+    } catch (error) {
+      clearAuthState();
+      throw new Error(getErrorMessage(error, 'Unable to complete sign-in'));
+    }
+  }, []);
 
   const register = async (payload) => {
     try {
@@ -156,6 +168,7 @@ export const AuthProvider = ({ children }) => {
         authLoading,
         isAuthenticated,
         login,
+        completeOAuthLogin,
         register,
         forgotPassword,
         resetPassword,
